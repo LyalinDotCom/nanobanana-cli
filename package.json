@@ -1,0 +1,41 @@
+{
+  "name": "@lyalindotcom/nanobanana-cli",
+  "version": "0.1.0",
+  "description": "npm-first Nano Banana CLI for Gemini image generation and local image utilities",
+  "type": "module",
+  "bin": {
+    "nanobanana": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    ".agents/skills"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"import('node:fs/promises').then(fs => fs.rm('dist', { recursive: true, force: true }))\"",
+    "dev": "tsx src/cli.ts",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "gemini",
+    "nano-banana",
+    "cli",
+    "image-generation"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@google/genai": "^1.46.0",
+    "commander": "^14.0.3",
+    "dotenv": "^17.3.1",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
