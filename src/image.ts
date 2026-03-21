@@ -289,7 +289,7 @@ export async function inspectTransparency(inputPath: string): Promise<Transparen
   const transparentPixelPercent = (transparentPixels / (info.width * info.height)) * 100;
   let recommendation = "Image already has transparency.";
   if (transparentPixelPercent === 0) {
-    recommendation = `No transparent pixels detected. Try "nanobanana transparent make" with ${dominantColor}.`;
+    recommendation = `No transparent pixels detected. Try "nanobanana alpha make" with ${dominantColor}.`;
   }
 
   return {

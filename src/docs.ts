@@ -1,26 +1,27 @@
 export const docsText = `Nanobanana CLI Manual
 
 Discovery:
-  nanobanana docs
+  nanobanana help
   nanobanana --help
   nanobanana <command> --help
+  nanobanana docs
 
 Authentication:
   Gemini-backed commands require an API key.
-  Recommended: nanobanana config set-api-key
+  Recommended: nanobanana auth set-api-key
   Supported env vars: GEMINI_API_KEY, NANOBANANA_API_KEY, GOOGLE_API_KEY
   Default model: banana2 (Gemini 3.1 Flash Image Preview)
 
 Installation and first run:
   With npm:
     npm install -g @lyalindotcom/nanobanana-cli
-    nanobanana config set-api-key
-    nanobanana docs
+    nanobanana auth set-api-key
+    nanobanana help
     nanobanana generate "a robot playing guitar" -o robot.png
 
   Without a global install:
     npx @lyalindotcom/nanobanana-cli docs
-    npx @lyalindotcom/nanobanana-cli config set-api-key
+    npx @lyalindotcom/nanobanana-cli auth set-api-key
 
 Models:
   banana2, 3.1 -> gemini-3.1-flash-image-preview
@@ -28,108 +29,59 @@ Models:
   pro          -> gemini-3-pro-image-preview
   Raw model IDs are also accepted.
 
-Commands:
+Command groups:
 
-1. generate
-   Generate or edit images with Gemini image models.
-   Key flags:
-     -o, --output
-     -i, --input (repeatable)
-     -m, --model
-     --aspect-ratio
-     --image-size
-     --ground-web
-     --ground-image
-     --thinking-level
-     --include-thoughts
-     --thoughts-dir
-     --history-in
-     --history-out
-   Examples:
-     nanobanana generate "a robot playing guitar" -o robot.png
-     nanobanana generate "add sunglasses" -i face.png -o face-edit.png
-     nanobanana generate "group photo of these people" -i p1.png -i p2.png -o group.png
-     nanobanana generate "weather poster for New York today" --ground-web -o weather.png
-     nanobanana generate "designer perfume bottle" -m pro --image-size 4K -o bottle.png
+1. Create
+   generate  - Prompt-only image generation
+   edit      - Prompt + input-image editing workflows
+   icon      - Icon generation in multiple sizes
+   texture   - Seamless textures and repeatable surfaces
 
-2. icon
-   Generate icons in multiple sizes.
-   Key flags:
-     -o, --output
-     --sizes
-     --style
-     --background
-   Examples:
-     nanobanana icon "coffee cup logo" -o ./icons/
-     nanobanana icon "settings gear" -o ./icons/ --sizes 16,32,64,128
+2. Image tools
+   transform     - Resize, crop, rotate, flip
+   alpha make    - Remove a background color and make it transparent
+   alpha inspect - Inspect alpha/transparency details
+   montage       - Combine multiple images into a strip or grid
 
-3. pattern
-   Generate seamless patterns and textures.
-   Key flags:
-     -o, --output
-     --size
-     --style
-     --type
-   Examples:
-     nanobanana pattern "hexagon grid" -o hex.png
-     nanobanana pattern "oak wood grain" -o wood.png --type texture
+3. Setup and discovery
+   auth    - API key management
+   config  - Config inspection
+   docs    - Full manual
+   help    - Short discovery help
+   version - Version and runtime info
 
-4. transform
-   Apply local image transforms.
-   Key flags:
-     -o, --output
-     --resize
-     --fit
-     --crop
-     --rotate
-     --flip
-     --flop
-   Examples:
-     nanobanana transform photo.jpg -o thumb.jpg --resize 200x200
-     nanobanana transform image.png -o cropped.png --crop 100,50,400,300
+Examples:
 
-5. transparent make
-   Remove a background color and save a transparent PNG.
-   Key flags:
-     -o, --output
-     --color
-     --tolerance
-     --overwrite
-   Example:
-     nanobanana transparent make sprite.png -o sprite-clean.png
+  # First run
+  nanobanana auth set-api-key
+  nanobanana help
 
-6. transparent inspect
-   Inspect transparency details for an image.
-   Example:
-     nanobanana transparent inspect sprite.png
+  # Prompt-only image generation
+  nanobanana generate "a robot playing guitar" -o robot.png
 
-7. combine
-   Combine multiple images into one strip or grid.
-   Key flags:
-     -o, --output
-     --direction
-     --gap
-     --columns
-     --align
-     --background
-   Examples:
-     nanobanana combine frame1.png frame2.png frame3.png -o spritesheet.png
-     nanobanana combine a.png b.png c.png d.png -o grid.png --direction grid --columns 2
+  # Image editing
+  nanobanana edit "add sunglasses" -i face.png -o face-edit.png
 
-8. version
-   Print version and runtime information.
+  # Multi-image editing
+  nanobanana edit "group photo of these people" -i p1.png -i p2.png -o group.png
 
-9. config
-   Manage persistent user-level configuration.
-   Subcommands:
-     path
-     show
-     set-api-key [key]
-     clear-api-key
-   Examples:
-     nanobanana config set-api-key
-     nanobanana config show
+  # Grounded generation
+  nanobanana generate "weather poster for New York today" --ground-web -o weather.png
 
-10. docs
-   Print this manual.
+  # Grounded image search editing
+  nanobanana edit "make this butterfly more scientifically accurate" -i butterfly.png --ground-image -o butterfly-accurate.png
+
+  # Save and resume edit history
+  nanobanana edit "Create a colorful infographic about photosynthesis" -i draft.png -o photo.png --history-out photo-history.json
+  nanobanana edit "Translate the infographic to Spanish and keep everything else the same" -i photo.png -o photo-es.png --history-in photo-history.json --history-out photo-history.json
+
+  # Texture generation
+  nanobanana texture "hexagon grid" -o hex.png
+
+  # Alpha cleanup
+  nanobanana alpha make sprite.png -o sprite-clean.png
+  nanobanana alpha inspect sprite.png
+
+  # Montage
+  nanobanana montage frame1.png frame2.png frame3.png -o spritesheet.png
 `;

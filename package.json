@@ -18,6 +18,7 @@
     "clean": "node -e \"import('node:fs/promises').then(fs => fs.rm('dist', { recursive: true, force: true }))\"",
     "dev": "tsx src/cli.ts",
     "check": "tsc -p tsconfig.json --noEmit",
+    "smoke:manual": "npm run build && node scripts/manual-smoke.mjs",
     "prepare": "npm run build"
   },
   "keywords": [
